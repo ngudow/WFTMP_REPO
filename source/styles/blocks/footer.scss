@@ -17,6 +17,14 @@
   flex-direction: column;
   justify-content: center;
   align-items: center; 
+  background-color: $footer-color;
+
+  @media (min-width: $desktop-width) {
+    background-color: $background-color;
+  }
+}
+
+.address--start-page {
   background-color: $background-color;
 }
 
@@ -27,7 +35,7 @@
   padding: 0;
   margin: 0;
 
-  background-color: $background-color;
+  background-color: $footer-color;
   
   @media (min-width: $tablet-width) {
     width: $tablet-width;
@@ -35,12 +43,17 @@
   }
 
   @media (min-width: $desktop-width) {
+    background-color: $background-color;
     position: absolute;
     top: 95px;
     transform: translate(-48%);
     width: 565;
     z-index: 100;
   }
+}
+
+.address__wrapper--start-page {
+  background-color: $background-color;
 }
 
 .address__map {

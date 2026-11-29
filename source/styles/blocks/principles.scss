@@ -15,6 +15,7 @@
 
   @media (min-width: $tablet-width) {
     width: $tablet-width;
+    margin-bottom: 0;
   }
 
   @media (min-width: $desktop-width) {     
@@ -32,6 +33,7 @@
   text-align: left;
   color: $primary-color;
   text-decoration: none;
+  margin-top: 10px;
 
   width: 280px;
 
@@ -43,6 +45,8 @@
   }
 
   @media (min-width: $desktop-width) {     
+    position: relative;
+    left: 13px;
     width: 1250px;
   }
 }
@@ -74,18 +78,19 @@
   position: relative;
   width: 280px;
   height: 60px;
-  margin: 5px 0 5px;
+  margin: 10px 0 10px;
 
   background-color: $background-color;
 
   @media (min-width: $tablet-width) {
     width: 246px;
-    height: 280px;
-    margin: 10px 60px 10px;
+    height: 230px;
+    margin: 10px 60px 80px;
   }
 
   @media (min-width: $desktop-width) {
     width: 230px;
+    height: 280px;
     margin: 10px 50px 10px;
   }
 }

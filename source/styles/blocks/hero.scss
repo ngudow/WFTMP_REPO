@@ -10,16 +10,20 @@
   width: 320px;
   height: 480px;
   z-index: 1;
+  margin-bottom: 10px;
 
   @media (min-width: $tablet-width) {
     width: 708px;
     height: 875px;
+    margin-bottom: 0;
   }
 
   @media (min-width: $desktop-width) {
-    top: -60px;
     width: $desktop-width;
     height: 694px;
+
+    margin-top: -122px;
+    padding-top: 70px;
   }
 }
 
@@ -53,7 +57,7 @@
 
   @media (min-width: $desktop-width) {
     top: 224px;
-    left: 84px;
+    left: 200px;
   }
 }
 
@@ -85,7 +89,7 @@
 
   @media (min-width: $desktop-width) {
     top: 384px;
-    left: 84px;
+    left: 200px;
   }
 }
 
@@ -101,7 +105,7 @@
 
   @media (min-width: $desktop-width) {
     top: 144px;
-    left: 472px;
+    left: 590px;
   }
 }
 
@@ -117,10 +121,9 @@
   color: $background-color;
   text-decoration: none;
 
-
   position: absolute;
   top: 440px;
-  left: 10px;
+  left: 20px;
   width: 280px;
   height: 40px;
   background-color: $accent-color;
@@ -138,7 +141,8 @@
   }
 
   @media (min-width: $desktop-width) {
-    top: 456px
+    top: 456px;
+    left: 200px;
   }
 }
 
