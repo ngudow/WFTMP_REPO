@@ -188,9 +188,13 @@
     width: max-content;
     padding: 10px;
     height: 14px;
-
+    background-color: $background-color;
     top: 60px;
     transform: translateX(calc(81px - 50%));
+  }
+
+  @media (min-width: $desktop-width) {
+    background-color: $footer-color;
   }
 
 }
