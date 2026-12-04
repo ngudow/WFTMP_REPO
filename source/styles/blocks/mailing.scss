@@ -8,20 +8,32 @@
 .mailing__wrapper {
   width: 320px;
   height: 232px;
-  padding: 0;
+  padding: 20px;
   margin: 0;
-  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
 
   background-color: $background-color;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
   
   @media (min-width: $tablet-width) {
     width: $tablet-width;
     height: 224px;
+    padding: 0 68px;
+    justify-content: center;
+    gap: 24px;
   }
 
   @media (min-width: $desktop-width) {
     width: 1440px;
     height: 200px;
+    padding: 0 40px;
+    gap: 24px;
   }
 }
 
@@ -95,23 +107,32 @@
   color: $primary-color;
   text-decoration: none;
 
-  position: absolute;
-  top: 0;
-  left: 21px;
-  width: 280px;
-  margin-top: 0;
+  margin: 0;
+  width: 100%;
 
   @media (min-width: $tablet-width) {
     font-size: 24px;
     line-height: 32px;
+  }
+}
 
-    left: 68px;
-    width: 632px;
+.mailing-form {
+  display: flex;
+  width: 100%;
+
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  @media (min-width: $tablet-width) {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 7px;
   }
 
   @media (min-width: $desktop-width) {
-    left: 40px;
-    width: 1360px;
+    gap: 6px;
   }
 }
 
@@ -125,22 +146,23 @@
   color: $secondary-color;
   text-decoration: none;
 
-  position: absolute;
-  top: 70px;
-  left: 20px;
-  width: 275px;
-  height: 50px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 15px;
+  border: 1px solid $background-color2;
+  background-color: transparent;
+
+  width: 100%;
+  max-width: 275px;
+  height: 56px;
 
   @media (min-width: $tablet-width) {
-    top: 88px;
-    left: 68px;
     width: 369px;
-    height: 51px;
+    max-width: none;
+    height: 56px;
   }
 
   @media (min-width: $desktop-width) {
-    top: 56px;
-    left: 344px;
     width: 490px;
   }
 
@@ -161,24 +183,25 @@
   color: $background-color;
   text-decoration: none;
 
-  position: absolute;
-  top: 140px;
-  left: 21px;
-  width: 280px;
-  height: 56px;
+  box-sizing: border-box;
+  margin: 0;
   border: 0;
+  padding: 0;
+  cursor: pointer;
+
+  width: 100%;
+  max-width: 280px;
+  height: 56px;
 
   background-color: $accent-color;
 
   @media (min-width: $tablet-width) {
-    top: 88px;
-    left: 444px;
     width: 256px;
+    max-width: none;
   }
 
   @media (min-width: $desktop-width) {
-    top: 56px;
-    left: 840px;
+    width: 256px;
   }
 }
 
@@ -187,6 +210,6 @@
 }
 
 .mailing-form__button:active {
-  color:rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.4);
   background-color: $accent-button-click-color;
 }
