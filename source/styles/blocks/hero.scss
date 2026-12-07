@@ -2,32 +2,82 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center; 
+  align-items: center;
 }
 
 .hero__wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "main"
+    "side"
+    "image"
+    "button";
+  justify-items: center;
+  align-content: start;
+  gap: 20px;
+  padding: 30px 20px 0;
   position: relative;
-  width: 320px;
-  height: 480px;
+  width: 100%;
+  min-height: 480px;
+  overflow: hidden;
   z-index: 1;
   margin-bottom: 10px;
+  box-sizing: border-box;
+
+  > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    box-sizing: border-box;
+  }
 
   @media (min-width: $tablet-width) {
     width: 708px;
-    height: 875px;
+    min-height: 875px;
     margin-bottom: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "main"
+      "side"
+      "button"
+      "image";
+    justify-items: start;
+    padding: 65px 84px 0;
+    gap: 30px;
   }
 
   @media (min-width: $desktop-width) {
     width: $desktop-width;
-    height: 694px;
-
+    min-height: 694px;
     margin-top: -122px;
+    margin-bottom: 80px;
     padding-top: 70px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    
+    grid-template-columns: 720px minmax(0, 1fr);
+    grid-template-areas:
+      "main image"
+      "side image"
+      "button image";
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 0;
+  }
+}
+
+.hero_picture {
+  @media (min-width: $desktop-width) {
+    display: contents;
   }
 }
 
 .hero__tagline-main {
+  grid-area: main;
   font-family: "Oswald", sans-serif;
   font-weight: 400;
   font-size: 36px;
@@ -37,31 +87,28 @@
   color: $background-color;
   text-decoration: none;
   text-align: center;
-
-  position: absolute;
-  top: 30px;
-  left: 35px;
-  width: 250px;
-  margin-top: 0;
+  margin: 0;
 
   @media (min-width: $tablet-width) {
     color: $primary-color;
     font-size: 60px;
     line-height: 60px;
     text-align: left;
-
-    top: 65px;
-    left: 84px;
-    width: 420px;
+    max-width: 420px;
   }
 
   @media (min-width: $desktop-width) {
-    top: 224px;
-    left: 200px;
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 200px;
+    margin-top: 154px;
+    text-align: left;
   }
 }
 
 .hero__tagline-side {
+  grid-area: side;
   font-family: "Oswald", sans-serif;
   font-weight: 400;
   font-size: 14px;
@@ -70,46 +117,48 @@
   text-transform: uppercase;
   color: $background-color;
   text-decoration: none;
-
-  position: absolute;
-  top: 120px;
-  left: 50px;
-  width: 198px;
-  margin-top: 0;
+  text-align: center;
+  margin: 0;
 
   @media (min-width: $tablet-width) {
     color: $primary-color;
     font-size: 20px;
     line-height: 20px;
-
-    top: 225px;
-    left: 84px;
-    width: 283px;
+    text-align: left;
+    max-width: 283px;
   }
 
   @media (min-width: $desktop-width) {
-    top: 384px;
-    left: 200px;
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 200px;
+    margin-top: 40px;
+    text-align: left;
   }
 }
 
 .hero__image {
-  position: absolute;
-  top: 159px;
-  left: 20px;
+  grid-area: image;
+  display: block;
+  justify-self: center;
+  max-width: 100%;
+  height: auto;
 
   @media (min-width: $tablet-width) {
-    top: 266px;
-    left: 20px;
+    justify-self: center;
+    margin-top: 20px;
   }
 
   @media (min-width: $desktop-width) {
-    top: 144px;
-    left: 590px;
+    justify-self: start;
+    margin-left: -130px;
+    margin-top: 74px;
   }
 }
 
 .hero__button {
+  grid-area: button;
   font-family: "Oswald", sans-serif;
   font-weight: 400;
   font-size: 16px;
@@ -120,29 +169,27 @@
   vertical-align: middle;
   color: $background-color;
   text-decoration: none;
-
-  position: absolute;
-  top: 440px;
-  left: 20px;
-  width: 280px;
-  height: 40px;
   background-color: $accent-color;
-  z-index: 1;
   border: 0;
+  width: 80vw;
+  height: 40px;
+  max-width: 100%;
+  justify-self: center;
+  cursor: pointer;
+  box-sizing: border-box;
 
   @media (min-width: $tablet-width) {
     font-size: 20px;
     line-height: 26px;
-
-    top: 295px;
-    left: 84px;
     width: 242px;
     height: 54px;
+    justify-self: start;
   }
 
   @media (min-width: $desktop-width) {
-    top: 456px;
-    left: 200px;
+    margin-left: 200px;
+    margin-top: 40px;
+    justify-self: start;
   }
 }
 
@@ -151,14 +198,15 @@
 }
 
 .hero__button:active {
-  color:rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.4);
   background-color: $accent-button-click-color;
 }
 
 .hero__background-image {
   position: absolute;
   top: 0;
-  width: 320px;
+  left: 0;
+  width: 100%;
   height: 302px;
   z-index: -1;
 
@@ -180,13 +228,11 @@
 
   @media (min-width: $desktop-width) {
     display: inline;
-
     position: absolute;
     top: 0;
     left: 720px;
-
     width: 720px;
-    height: 694px;
+    height: 100%;
     background-image:
       linear-gradient(rgba(104, 183, 56, 0.85), rgba(104, 183, 56, 0.85)),
       url("/images/index-background-desktop1@1x.png");

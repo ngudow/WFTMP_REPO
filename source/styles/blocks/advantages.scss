@@ -8,40 +8,80 @@
 .advantages-list {
   padding: 0;
   margin: 0;
-
   list-style: none;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center; 
+  
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  grid-auto-rows: 1fr;
   
   @media (min-width: $desktop-width) {
-    flex-direction: row;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
   }
 }
 
 .advantages-item {
-  position: relative;
-  margin: 10px;
-  width: 280px;
-  height: 266px;
+  display: grid;
+  box-sizing: border-box;
+  padding: 20px;
+  grid-template-columns: 50px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 
+    "image header"
+    "text text"
+    "button button";
+  gap: 15px 20px;
 
+  margin: 10px;
+  min-width: 280px;
+  width: 80%;
+  min-height: 266px;
   background-color: $footer-color;
+  overflow: hidden; 
   
   @media (min-width: $tablet-width) {
     margin-top: 0px;
     margin-bottom: 30px;
     width: 708px;
-    height: 372px;
+    min-height: 372px;
+    padding: 50px;
+    grid-template-columns: 1fr 200px;
+    grid-template-areas: 
+      "header image"
+      "text image"
+      "button image";
   }
 
   @media (min-width: $desktop-width) {   
     margin: 10px 40px 60px;  
     width: 570px;
-    height: 374px;
+    min-height: 374px;
+    padding: 40px 50px;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 
+      "image header"
+      "text text"
+      "button button";
+    gap: 20px 40px;
+  }
+}
+
+.advantages-item__picture {
+  grid-area: image;
+  align-self: center;
+  justify-self: start;
+  flex-shrink: 0; 
+
+  @media (min-width: $tablet-width) {
+    align-self: center;
+    justify-self: end;
   }
 
+  @media (min-width: $desktop-width) {
+    align-self: center;
+    justify-self: start;
+  }
 }
 
 .advantages-item__header {
@@ -56,22 +96,26 @@
   color: $primary-color;
   text-decoration: none;
 
-  position: absolute;
-  top: 35px;
-  left: 90px;
+  grid-area: header;
+  align-self: center;
   margin-top: 0;
+  
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
   @media (min-width: $tablet-width) {
     font-size: 36px;
     line-height: 36px;
-      
-    top: 75px;
-    left: 50px;
+    align-self: start;
+    text-align: left;
   }
 
   @media (min-width: $desktop-width) {
-    top: 80px;
-    left: 210px;
+    align-self: center;
+    justify-self: start;
+    text-align: left;
   }
 }
 
@@ -85,24 +129,25 @@
   color: $secondary-color;
   text-decoration: none;
 
-  position: absolute;
-  top: 90px;
-  left: 20px;
-  width: 227px;
+  grid-area: text;
   margin-top: 0;
+  max-width: 100%; 
+  
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 
   @media (min-width: $tablet-width) {
     font-size: 16px;
     line-height: 24px;
-
-    top: 135px;
-    left: 50px;
-    width: 340px;
+    max-width: 340px;
+    -webkit-line-clamp: 5; 
   }
 
   @media (min-width: $desktop-width) {
-    top: 190px;
-    width: 450px;
+    max-width: 100%; 
+    -webkit-line-clamp: 3; 
   }
 }
 
@@ -118,20 +163,21 @@
   color: $primary-color;
   text-decoration: none;
 
-  position: absolute;
-  top: 230px;
-  left: 20px;
+  grid-area: button;
+  align-self: end;
+  justify-self: start;
+  
+  white-space: nowrap;
+  overflow: hidden;
 
   @media (min-width: $tablet-width) {
     font-size: 20px;
     line-height: 100%;
-
-    top: 285px;
-    left: 50px;
   }
 
   @media (min-width: $desktop-width) {
-    top: 290px;
+    justify-self: start;
+    text-align: left;
   }
 
   &:hover {
@@ -144,18 +190,5 @@
 }
 
 .advantages-item__image {
-  position: absolute;
-  top: 45px;
-  left: 45px;
-  transform: translate(-50%, -50%);
-
-  @media (min-width: $tablet-width) {
-    top: 185px;
-    left: 545px;
-  }
-
-  @media (min-width: $desktop-width) {
-    top: 90px;
-    left: 100px;
-  }
+  display: block;
 }

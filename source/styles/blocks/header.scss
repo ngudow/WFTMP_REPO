@@ -27,9 +27,11 @@
   align-items: center; 
   height: 66px;
   border-bottom: 1px solid $background-color2;
-  width: 320px;
+  width: 100vw;
 
   @media (min-width: $tablet-width) {
+    margin-left: 5%;
+    margin-right: 5%;
     flex-direction: row;
     justify-content: space-between;
     width: $tablet-width;
@@ -51,17 +53,10 @@
   opacity: 0.6;
 }
 
-.navigation-toggle {
-  width: 18px;
-  height: 18px;
-
-  @media (min-width: $tablet-width) {
-    display: none;
-  }
-}
-
 .header__logo {
-  width: 280px;
+  margin-left: 10%;
+  margin-right: 10%;
+  width: 80%;
   height: 53px;
 
   display: flex;
@@ -69,22 +64,35 @@
   align-items: center;
 
   @media (min-width: $tablet-width) {
+    margin: 0;
     width: 174px;
     height: 50px;
   }
 
   @media (min-width: $desktop-width) {
+    margin: 0;
     width: 202px;
     height: 59px;
   }
 }
 
-.navigation-toggle{
+.navigation-toggle {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background-color: $contacts-logo-color;
+  
+  -webkit-mask-image: url("../../icons/stack.svg#Logo_mobile");
   mask-image: url("../../icons/stack.svg#Logo_mobile");
-  display: inline-block;
-  width: 25px;
-  height: 25px;
-  background-color: $contacts-logo-color;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 
   @media (min-width: $tablet-width) {
     display: none;
@@ -95,23 +103,7 @@
   }
 }
 
-.navigation-toggle--closed{
+.navigation-toggle--closed {
+  -webkit-mask-image: url("../../icons/stack.svg#Logo_mobile2");
   mask-image: url("../../icons/stack.svg#Logo_mobile2");
-  display: inline-block;
-  width: 25px;
-  height: 25px;
-  background-color: $contacts-logo-color;
-
-  @media (min-width: $tablet-width) {
-    display: none;
-  }
-
-  &:hover {
-    background-color: $accent-color;
-  }
 }
-
-
-
-
-

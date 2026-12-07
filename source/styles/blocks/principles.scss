@@ -15,7 +15,7 @@
 
   @media (min-width: $tablet-width) {
     width: $tablet-width;
-    margin-bottom: 0;
+    margin-bottom: 80px;
   }
 
   @media (min-width: $desktop-width) {     
@@ -34,13 +34,14 @@
   color: $primary-color;
   text-decoration: none;
   margin-top: 10px;
+  margin-bottom: 30px;
 
   width: 280px;
 
   @media (min-width: $tablet-width) {
+    margin-bottom: 80px;
     font-size: 60px;
     line-height: 60px;
-
     width: 708px;
   }
 
@@ -54,48 +55,99 @@
 .principles-list {
   padding: 0;
   margin: 0;
-  width: 280px;
 
   list-style: none;
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center; 
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  grid-auto-rows: 1fr;
+  gap: 20px 0;
   
   @media (min-width: $tablet-width) {
     width: $tablet-width;
-    flex-direction: row;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(2, 246px);
+    justify-content: center;
+    gap: 80px 200px;
   }
 
   @media (min-width: $desktop-width) {
     width: $desktop-width;
+    grid-template-columns: repeat(4, 230px);
+    gap: 30px 100px;
   }
 }
 
 .principles-item {
+  display: grid;
+  box-sizing: border-box;
   position: relative;
-  width: 280px;
-  height: 60px;
-  margin: 10px 0 10px;
-
+  
+  min-width: 280px;
+  width: 80vw;
+  min-height: 60px;
   background-color: $background-color;
+  overflow: hidden;
+
+  grid-template-columns: 60px 1fr;
+  grid-template-rows: auto;
+  grid-template-areas: "icon text";
+  align-items: center;
+  gap: 0 20px;
 
   @media (min-width: $tablet-width) {
-    width: 246px;
-    height: 230px;
-    margin: 10px 60px 80px;
+    min-width: auto;
+    width: 246;
+    min-height: 230px;
+
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+      "icon"
+      "text";
+    align-items: start;
+    gap: 35px 0;
   }
 
   @media (min-width: $desktop-width) {
     width: 230px;
-    height: 280px;
-    margin: 10px 50px 10px;
+    min-height: 280px;
+  }
+}
+
+.principles-item__wrapper {
+  display: contents;
+}
+
+.principles-item picture {
+  display: contents;
+}
+
+.principles-item__image {
+  grid-area: icon;
+  display: block;
+  z-index: 1;
+}
+
+.principles-item__number {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  display: none;
+
+  @media (min-width: $tablet-width) {
+    display: block;
   }
 }
 
 .principles-item__paragraph {
+  grid-area: text;
+  width: 100%;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+
   font-family: "Lato", sans-serif;
   font-weight: 400;
   font-size: 14px;
@@ -105,36 +157,14 @@
   color: $secondary-color;
   text-decoration: none;
 
-  position: absolute;
-  top: 0;
-  left: 80px;
-  width: 200px;
-  height: 54px;
-  margin-top: 0;
-
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 
   @media (min-width: $tablet-width) {
     font-size: 16px;
     line-height: 24px;
-    top: 115px;
-    left: 0;
-    width: 100%;
-  }
-}
-
-.principles-item__image {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.principles-item__number {
-  display: none;
-
-  @media (min-width: $tablet-width) {
-    display: block;
-    position: absolute;
-    right: 0;
-    z-index: 0;
+    -webkit-line-clamp: 4;
   }
 }

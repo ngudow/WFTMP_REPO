@@ -32,14 +32,19 @@
   position: relative;
   width: 320px;
   height: 112px;
-  padding: 0;
   margin: 0;
-
   background-color: $footer-color;
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 26px 20px 0;
+  box-sizing: border-box;
   
   @media (min-width: $tablet-width) {
     width: $tablet-width;
     height: 200px;
+    padding: 61px 70px 0;
   }
 
   @media (min-width: $desktop-width) {
@@ -112,18 +117,20 @@
   text-decoration: none;
   text-align: left;
 
-  position: absolute;
-  top: 26px;
-  left: 20px;
+  margin: 0;
   width: 140px;
+  
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 
   @media (min-width: $tablet-width) {
     font-size: 20px;
     line-height: 26px;
-
-    top: 61px;
-    left: 70px;
     width: 163px;
+    -webkit-line-clamp: 5;
   }
 }
 
@@ -138,20 +145,20 @@
   text-decoration: none;
   text-align: left;
 
-  position: absolute;
-  top: 26px;
-  left: 160px;
+  margin: 0;
   width: 140px;
-  margin-top: 0;
+
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 
   @media (min-width: $tablet-width) {
     text-align: right;
     font-size: 16px;
-
-    top: 61px;
-    left: auto;
-    right: 70px;
     width: 157px;
+    -webkit-line-clamp: 5;
   }
 }
 
@@ -241,7 +248,3 @@
   background-color: $accent-color;
   opacity: 0.8;
 }
-
-
-
-
