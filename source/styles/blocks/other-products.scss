@@ -9,7 +9,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center; 
+  align-items: center;
+  width: 80%; 
 
   @media (min-width: $desktop-width) {
     flex-direction: row;
@@ -42,7 +43,8 @@
 }
 
 .other-products__header-wrapper {
-  width: 320px;
+  min-width: 320px;
+  width: 80%;
   margin-bottom: 15px;
   background-image: linear-gradient(
     to bottom,
@@ -100,19 +102,6 @@
   }
 }
 
-.other-products-item {
-  width: 280px;
-  margin: 0;
-
-  @media (min-width: $tablet-width) {
-    width: 707px;
-  }
-
-  @media (min-width: $desktop-width) {
-    width: 894px;
-  }
-}
-
 .other-products-item__wrapper {
   font-family: "Lato", sans-serif;
   font-weight: 400;
@@ -127,7 +116,8 @@
 
   display: grid;
   box-sizing: border-box;
-  width: 280px;
+  min-width: 280px;
+  width: 80vw;
   height: 130px;
   margin: 0;
   padding: 15px 0 18px;
@@ -146,7 +136,6 @@
   @media (min-width: $tablet-width) {
     font-size: 16px;
     line-height: 20px;
-    width: 100%;
     height: 139px;
     padding: 25px 36px 0;
     text-align: left;
@@ -161,6 +150,7 @@
 
   @media (min-width: $desktop-width) {
     height: 72px;
+    max-width: 900px;
     padding: 0;
 
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 244px;

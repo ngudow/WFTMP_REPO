@@ -53,7 +53,6 @@
 .principles-list {
   padding: 0;
   margin: 0;
-  width: 280px;
 
   list-style: none;
 
@@ -82,7 +81,8 @@
   box-sizing: border-box;
   position: relative;
   
-  width: 280px;
+  min-width: 280px;
+  width: 80vw;
   min-height: 60px;
   background-color: $background-color;
   overflow: hidden;

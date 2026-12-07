@@ -31,7 +31,6 @@
 .products-list {
   padding: 0;
   margin: 0px;
-  width: 320px;
 
   list-style: none;
 
@@ -59,7 +58,8 @@
   grid-template-rows: 1fr auto;
   box-sizing: border-box;
   position: relative;
-  width: 320px;
+  min-width: 320px;
+  width: 80vw;
   height: 209px;
   margin: 0;
 

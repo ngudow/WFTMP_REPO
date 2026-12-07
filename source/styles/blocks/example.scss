@@ -3,6 +3,12 @@
   flex-direction: column;
   justify-content: center;
   align-items: center; 
+
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    $footer-color 0%
+  );
 }
 
 .example__wrapper {
@@ -10,7 +16,8 @@
   box-sizing: border-box;
   overflow: hidden;
   margin: 0;
-  width: 300px;
+  min-width: 300px;
+  width: 70%;
   padding: 20px 10px; 
   
   background: linear-gradient(
@@ -201,7 +208,6 @@
     line-height: 14px;
     padding: 10px;
     max-width: 100%;
-    background-color: $background-color;
     
     display: block;
     white-space: nowrap;

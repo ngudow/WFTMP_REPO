@@ -34,7 +34,8 @@
   gap: 15px 20px;
 
   margin: 10px;
-  width: 280px;
+  min-width: 280px;
+  width: 80%;
   min-height: 266px;
   background-color: $footer-color;
   overflow: hidden; 

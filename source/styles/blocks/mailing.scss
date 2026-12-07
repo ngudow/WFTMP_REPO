@@ -38,7 +38,8 @@
 }
 
 .mailing__header-wrapper {
-  width: 320px;
+    min-width: 320px;
+  width: 80%;
   margin-bottom: 15px;
   background-image: linear-gradient(
     to bottom,
