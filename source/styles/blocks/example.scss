@@ -9,6 +9,22 @@
     transparent 0%,
     $footer-color 0%
   );
+
+    @media (min-width: $tablet-width) {
+      background: linear-gradient(
+        to bottom,
+        transparent 55%,
+        $footer-color 55%
+      );  
+    }
+    
+    @media (min-width: $desktop-width) { 
+      background: linear-gradient(
+        to bottom,
+        transparent 27%,
+        $footer-color 27%
+      ); 
+    }
 }
 
 .example__wrapper {
@@ -70,7 +86,7 @@
       "text interactive"
       "stats interactive"
       "expenses interactive";
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: auto auto auto 15%;
     column-gap: 40px;
     row-gap: 20px;
   }
@@ -88,7 +104,7 @@
   vertical-align: middle;
   color: $primary-color;
   text-decoration: none;
-  margin: 15px 0 0 0;
+  margin: 15px 0 20px 0;
   width: 100%;
 
   @media (min-width: $tablet-width) {
@@ -107,10 +123,17 @@
   text-transform: none;
   color: $secondary-color;
   text-decoration: none;
-  margin: 0;
+  margin: 0 0 10px 0;
   width: 100%;
 
   @media (min-width: $tablet-width) {
+    margin: 0 0 30px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  @media (min-width: $desktop-width) {
+    margin: 30px 0 0 0;
     font-size: 16px;
     line-height: 24px;
   }
@@ -119,6 +142,10 @@
 .example-text__expenditures {
   grid-area: stats;
   margin: 0;
+  
+  @media (min-width: $tablet-width) {
+    margin: 0 0 100px 0;
+  }
 }
 
 .example-text__expenditures-list {
@@ -208,6 +235,8 @@
     line-height: 14px;
     padding: 10px;
     max-width: 100%;
+
+    background-color: $background-color;
     
     display: block;
     white-space: nowrap;
@@ -237,7 +266,7 @@
     flex-direction: row;
     align-items: baseline;
     justify-self: start;
-    align-self: end;
+    align-self: start;
   }
 }
 
@@ -298,11 +327,13 @@
   user-select: none;
   justify-self: center;
   align-self: center;
+  margin: 0 0 20px 0;
 
   @media (min-width: $tablet-width) {
     width: 560px;
     height: 512px;
     justify-self: center;
+    margin: 0 0 100px 0;
   }
 
   @media (min-width: $desktop-width) {

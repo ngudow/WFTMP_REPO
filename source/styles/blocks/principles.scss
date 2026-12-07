@@ -15,7 +15,7 @@
 
   @media (min-width: $tablet-width) {
     width: $tablet-width;
-    margin-bottom: 0;
+    margin-bottom: 80px;
   }
 
   @media (min-width: $desktop-width) {     
@@ -34,10 +34,12 @@
   color: $primary-color;
   text-decoration: none;
   margin-top: 10px;
+  margin-bottom: 30px;
 
   width: 280px;
 
   @media (min-width: $tablet-width) {
+    margin-bottom: 80px;
     font-size: 60px;
     line-height: 60px;
     width: 708px;
@@ -66,13 +68,13 @@
     width: $tablet-width;
     grid-template-columns: repeat(2, 246px);
     justify-content: center;
-    gap: 80px 60px;
+    gap: 80px 200px;
   }
 
   @media (min-width: $desktop-width) {
     width: $desktop-width;
     grid-template-columns: repeat(4, 230px);
-    gap: 10px 50px;
+    gap: 30px 100px;
   }
 }
 
@@ -94,7 +96,8 @@
   gap: 0 20px;
 
   @media (min-width: $tablet-width) {
-    width: 100%;
+    min-width: auto;
+    width: 246;
     min-height: 230px;
 
     grid-template-columns: 1fr;
@@ -107,6 +110,7 @@
   }
 
   @media (min-width: $desktop-width) {
+    width: 230px;
     min-height: 280px;
   }
 }
